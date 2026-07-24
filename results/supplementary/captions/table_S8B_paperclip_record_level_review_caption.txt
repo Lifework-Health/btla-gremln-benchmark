@@ -1,0 +1,4 @@
+Table S8B. Paperclip record-level review (430 candidate-record rows).
+
+Notes.
+Excerpts are truncated for the submission document. Full machine-readable records remain in the accompanying CSV and XLSX files. Literature tiers are audited provisional annotations.

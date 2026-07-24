@@ -1,0 +1,4 @@
+Table S8A. Paperclip candidate-level evidence summary.
+
+Notes.
+Excerpts are truncated for the submission document. Full machine-readable records remain in the accompanying CSV and XLSX files. Literature tiers are audited provisional annotations.

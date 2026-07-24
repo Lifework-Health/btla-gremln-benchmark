@@ -1,0 +1,4 @@
+Table S6A. BTLA response-gene universe audit (249-gene panel).
+
+Notes.
+Flagged non-canonical transcription-associated entries are retained to preserve the predefined comparison universe.
