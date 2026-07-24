@@ -38,4 +38,4 @@ D. Audit,Prompt,Versioned prompt with recorded SHA
 D. Audit,Output,Structured JSON per paper judgement
 D. Audit,Deterministic checks,"Structure, excerpt and identifier checks"
 D. Audit,Biological rescoring,No deterministic biological rescoring
-D. Audit,Human review,Final human review of strong and moderate calls
+D. Audit,Human review,All final candidate-level tiers were human reviewed

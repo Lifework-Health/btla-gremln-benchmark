@@ -651,12 +651,14 @@ def build_figure_s6() -> dict:
     primary["genie3_ordinal"] = C.ordinal_positions(primary, "GENIE3")
     crispri = pd.read_csv(C.PUBDATA / "crispri_all_screen_sensitivity.csv")
     tiers = pd.read_csv(C.PAPERCLIP / "tf_evidence_tiers.csv")
-    # NR4A2 override used in audited tables
-    if (C.PAPERCLIP / "corrected_tiers.csv").exists():
-        corr = pd.read_csv(C.PAPERCLIP / "corrected_tiers.csv")
-        if "final_usable_tier" in corr.columns:
-            tiers = tiers.merge(corr[["TF", "final_usable_tier"]], on="TF", how="left", suffixes=("", "_corr"))
-            tiers["final_usable_tier"] = tiers["final_usable_tier_corr"].fillna(tiers["final_usable_tier"])
+    # Prefer entity-corrected pipeline tiers + audited display overrides
+    if (C.PAPERCLIP / "paperclip_pipeline_trace.csv").exists():
+        trace = pd.read_csv(C.PAPERCLIP / "paperclip_pipeline_trace.csv")
+        tmap = dict(zip(trace.TF, trace.final_usable_tier.astype(str)))
+        tiers = tiers.copy()
+        tiers["final_usable_tier"] = tiers.TF.map(lambda t: tmap.get(t, "none"))
+    for tf, tier in C.PAPERCLIP_TIER_OVERRIDE.items():
+        tiers.loc[tiers.TF == tf, "final_usable_tier"] = tier
     s7 = pd.read_csv(C.AUDIT_V2 / "table_S7_audited_multiomics_43_candidates.csv")
 
     # order rows

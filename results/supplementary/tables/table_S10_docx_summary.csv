@@ -1,0 +1,14 @@
+Artifact,Dimensions/count,Source path,Software/model,Checksum,Status
+Model-construction cell set,"50,000 cells (12,500 × 4 donors)",runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/processed_log1p_cpm.h5ad,prepare_genie3_cd4_targeting.py,see restricted h5ad,restricted
+pre-ComBat expression,"50,000 × 4,000",runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_persplit_v01/base_log1p_cpm.h5ad,log1p CPM,see restricted h5ad,restricted
+ComBat-adjusted expression,"50,000 × 4,000",runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/processed_log1p_cpm.h5ad,scanpy ComBat(donor_id),see restricted h5ad,restricted
+GENIE3 graph,"50,000 edges; 335 regulators; 3,572 targets",runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/grn_edges.tsv,GENIE3 ntrees=1000,d9ba82b1370e84e718ab2e1e38568d07,public
+Mapped GREmLN graph prior,"49,774 edges; 334 regulators; 3,557 targets",runs/gremln_cd4_masked_raw_prior/2026-07-11_masked_raw_prior_v01/gremln_inputs/graph.tsv,HUGO→Ensembl mapping,a7a41ef398edeb8a0a0db628250a6774,public
+GREmLN embeddings,"3,586 genes × 512",runs/gremln_cd4_masked_raw_prior/2026-07-11_masked_raw_prior_v01/gremln_gene_emb.h5ad,frozen GREmLN checkpoint,2184dc18aa0fb659315bd57f01865818,restricted
+Common regulator list,334,results/publication_data/candidate_universe_audit.csv,notebook 03,41d41cf0a565f63896f6fbaccda0499d,public
+Common response-gene set,103 of 249,results/publication_data/common_seed_universe.csv,notebook 03,5aff81286197847a3323ff7a678feaaa,public
+Seed-excluded rankings,318,results/supplementary/tables/table_S5A_seed_excluded_rankings.csv,CSLS / GENIE3 edge-weight sum,b9459e8a4c5e1ef3a503bf9a3f7d7a4d,public
+Seed-inclusive rankings,334,results/supplementary/tables/table_S5B_seed_inclusive_rankings.csv,CSLS / GENIE3 edge-weight sum,1546f44f929a1260c9d29952016994d0,public
+CRISPRi evidence table,top-25 candidate × model,results/supplementary/tables/table_S7_complete_crispri_evidence.csv,notebook 03,7d933187b1e6d66eaeb85252c692804e,public
+Paperclip evidence table,43 candidates; 430 records,results/paperclip/v2_tcr_inhibition/,Paperclip 0.6.2 + Claude Opus 4.8,see Table S8B,public
+BTLA multiomics evidence table,43 candidates; long-form 540 rows,results/supplementary/tables/table_S9_complete_btla_multiomics_evidence.csv,audit_v2,0a1026619698340fa6f11ae7d39f0f4a,public / effect sizes may be restricted

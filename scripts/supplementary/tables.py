@@ -16,12 +16,10 @@ def _model_card_frame(rows: list[tuple[str, str]]) -> pd.DataFrame:
 
 
 def build_table_s1() -> dict:
-    reg = pd.read_csv(C.MODEL_REG / "genie3_model_registry.csv")
-    reg_map = dict(zip(reg.field, reg.value.astype(str)))
     rows = [
         ("Model name and version", "GENIE3_CD4_masked_raw (masked CD4 targeting Stim8hr run 2026-07-07)"),
         ("Intended task", "Infer a directed regulator-to-target gene regulatory network from single-cell expression"),
-        ("Role in benchmark", "Tree-based graph prior and primary ranking method. GENIE3 generated the graph subsequently supplied to GREmLN"),
+        ("Role in benchmark", "Tree-based ranking method. GENIE3 generated the graph subsequently supplied to GREmLN"),
         ("Dataset and cell selection", "CZI CD4 Perturb-seq Stim8hr targeting cells only (non-targeting controls excluded)"),
         ("Donor composition", "D1–D4, 12,500 cells per donor (50,000 total)"),
         ("Gene selection", "4,000 highly variable genes (seurat_v3) selected on targeting Stim8hr cells"),
@@ -29,21 +27,21 @@ def build_table_s1() -> dict:
         ("Batch correction", "ComBat adjustment on donor_id before GENIE3 fitting"),
         ("Candidate-regulator definition", "Intersection of human TF list with genes present as regulators in the fitted graph and GREmLN embeddings (common universe n=334)"),
         ("Target-gene definition", "HVG panel genes predicted as GENIE3 targets (3,572 unique targets in kept graph)"),
-        ("Algorithm", "GENIE3 random-forest / ExtraTrees gene-wise regression"),
-        ("Fitted parameters", reg_map.get("tree_method", "ntrees=1000, K=sqrt")),
+        ("Algorithm", "GENIE3 ExtraTrees/RandomForest gene-wise regression"),
+        ("Fitted parameters", "ntrees=1000, K=sqrt"),
         ("Number of trees", "1000"),
-        ("Random seed", "1 (matrix assembly); GENIE3 forest defaults as configured in tcell.genie3_grn"),
+        ("Random seed", "1 (matrix assembly)"),
         ("Output graph dimensions", "50,000 edges, 335 regulators, 3,572 targets"),
-        ("Ranking score", "BTLA response-gene neighbourhood enrichment on directed edges (seed-excluded primary)"),
+        ("Ranking score", "Summed outgoing GENIE3 edge weight into the 103 shared BTLA response genes"),
+        ("Display ranks", "Ordinal positions after score and tie-break sorting"),
         ("Shared candidate universe", "334 common candidates"),
         ("Shared BTLA response universe", "103 common scorable response genes from the 249-gene panel"),
-        ("Seed-excluded top-25 rule", "Exclude 16 BTLA response-panel regulators from ranking. Display ordinal positions after dense-rank and score tie-break"),
-        ("Persisted paths", str(C.GENIE3_EDGES.relative_to(C.PARENT))),
-        ("Software versions", "See Table S10 and model registry"),
-        ("Checksums", f"graph_md5={reg_map.get('graph_md5')}; tf_list_md5={reg_map.get('tf_list_md5')}"),
-        ("Known limitations", "Unsigned tree-based associations. ComBat can alter expression geometry. CRISPRi corroboration is internal to the same Perturb-seq resource"),
+        ("Seed-excluded top-25 rule", "Exclude 16 BTLA response-panel regulators from ranking"),
+        ("Persisted paths", "runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/grn_edges.tsv"),
+        ("Checksums", "graph_md5=d9ba82b1370e84e718ab2e1e38568d07"),
+        ("Known limitations", "Unsigned tree-based associations. CRISPRi corroboration is internal to the same Perturb-seq resource"),
         ("Appropriate interpretation", "Comparative prioritisation of candidate regulators relative to the BTLA response panel under a shared universe"),
-        ("Inappropriate interpretation", "Do not treat the graph as experimentally validated edges. Do not claim independence from GREmLN. Do not equate absence of CRISPRi coverage with absence of biology"),
+        ("Inappropriate interpretation", "Do not treat the graph as experimentally validated edges. Do not claim independence from GREmLN"),
     ]
     df = _model_card_frame(rows)
     caption = (
@@ -61,16 +59,16 @@ def build_table_s1() -> dict:
 
 
 def build_table_s2() -> dict:
-    reg = pd.read_csv(C.MODEL_REG / "gremln_model_registry.csv")
-    reg_map = dict(zip(reg.field, reg.value.astype(str)))
     rows = [
         ("Model name and version", "GREmLN_CD4_masked_raw_prior"),
         ("Intended task", "Generate contextual gene embeddings conditioned on a regulatory graph prior"),
         ("Role in benchmark", "Graph-aware embedding method ranked by CSLS neighbourhood of BTLA response genes"),
-        ("Repository commit and checkpoint", f"submodule={reg_map.get('gremln_submodule_commit')}; checkpoint_md5={reg_map.get('gremln_checkpoint_md5')}"),
+        ("Graph inference", "GREmLN did not infer an independent graph"),
         ("Frozen or fine-tuned status", "Frozen checkpoint used without fine tuning"),
-        ("Graph-prior source", "Masked CD4 GENIE3 50,000-edge graph (ComBat-donor GENIE3)"),
+        ("Graph-prior source", "ComBat-derived masked CD4 GENIE3 50,000-edge graph"),
         ("HUGO-to-Ensembl mapping", "Endpoints mapped to Ensembl identifiers required by the GREmLN vocabulary"),
+        ("Original GENIE3 graph checksum", "d9ba82b1370e84e718ab2e1e38568d07"),
+        ("Mapped GREmLN prior checksum", "a7a41ef398edeb8a0a0db628250a6774"),
         ("Original graph edges", "50,000"),
         ("Retained mapped edges", "49,774"),
         ("Dropped edges", "226 (endpoint outside kept vocabulary or unmappable)"),
@@ -80,16 +78,13 @@ def build_table_s2() -> dict:
         ("Tokenizer requirements", "only_expressed_genes=True; only_network_genes=True; non-negative expression"),
         ("Embedding dimension", "512"),
         ("Number of embedded genes", "3,586"),
-        ("CSLS parameters", reg_map.get("csls_params", "CSLS k=10, top-100 neighbour BTLA-seed count")),
-        ("100-neighbour ranking rule", "Count BTLA response-panel neighbours among the 100 nearest CSLS neighbours"),
-        ("Tie-break rule", "Dense rank on neighbour count with continuous CSLS seed-sum tie-break then stable gene order"),
-        ("Persisted paths", f"embeddings={C.GREMLN_EMB}; graph={C.GREMLN_GRAPH}; expr={C.GREMLN_EXPR}"),
-        ("Software versions", f"python={reg_map.get('python_version')}; torch={reg_map.get('torch_version')}; "
-                              f"anndata={reg_map.get('anndata_version')}"),
-        ("Checksums", f"prior_graph_md5={reg_map.get('prior_graph_md5')}; embedding_h5ad_md5={reg_map.get('embedding_h5ad_md5')}"),
-        ("Known limitations", "GREmLN did not infer an independent graph. Embedding geometry depends on the supplied prior and tokenizer constraints"),
+        ("CSLS parameters", "CSLS k=10, top-100 neighbour BTLA-seed count"),
+        ("Display ranks", "Ordinal positions after dense-rank and CSLS seed-sum tie-break"),
+        ("Persisted paths", "runs/gremln_cd4_masked_raw_prior/2026-07-11_masked_raw_prior_v01/"),
+        ("Checksums", "embedding_h5ad_md5=2184dc18aa0fb659315bd57f01865818; checkpoint_md5=6e57cecf494365214b379118091bfc9f"),
+        ("Known limitations", "Prior-dependent embeddings. Not an independently inferred network"),
         ("Appropriate interpretation", "Comparative prioritisation under a shared candidate universe using a frozen graph-aware model"),
-        ("Inappropriate interpretation", "Do not claim an independently inferred GREmLN network. Do not treat embeddings as causal edge weights"),
+        ("Inappropriate interpretation", "Do not claim an independently inferred GREmLN network"),
     ]
     df = _model_card_frame(rows)
     caption = (
@@ -125,8 +120,8 @@ def build_table_s3() -> dict:
         ("Stim8hr ∪ Stim48hr sensitivity", "CD4 Perturb-seq", "as above", "union", "as above", "as above",
          "Time-point sensitivity", "sensitivity", "Union of responsive targets across conditions"),
         ("Paperclip evidence tiers", "literature retrieval + LLM judge", "query: <TF> TCR inhibition", "n/a",
-         "rubric tiers strong/moderate/weak/none", "n/a", "Audited provisional literature annotation",
-         "primary (audited)", "Identity gate before tier assignment. Human review of strong/moderate"),
+         "rubric tiers strong/moderate/weak/none", "n/a", "Audited and human-reviewed literature annotation",
+         "primary", "Identity gate before tier assignment. All final candidate-level tiers human reviewed"),
         ("Activation-associated mRNA context", "BTLA transcriptomics", "TCR vs unstimulated", "primary 4 h",
          "adjusted p < 0.05", "|log2FC| ≥ 0.585", "Contextual mRNA only", "primary",
          "Not an incremental BTLA effect"),
@@ -205,13 +200,14 @@ def build_table_s4() -> dict:
         ("D. Audit", "Output", "Structured JSON per paper judgement"),
         ("D. Audit", "Deterministic checks", "Structure, excerpt and identifier checks"),
         ("D. Audit", "Biological rescoring", "No deterministic biological rescoring"),
-        ("D. Audit", "Human review", "Final human review of strong and moderate calls"),
+        ("D. Audit", "Human review", "All final candidate-level tiers were human reviewed"),
     ]
     df = pd.DataFrame(rows, columns=["Section", "Item", "Definition"])
     caption = "Table S4. Paperclip evidence rubric and audit protocol."
     footnotes = (
-        "Literature tiers are audited provisional annotations. They are not a formal evidence hierarchy "
-        "and are not combined into a composite score."
+        "Literature tiers are audited and human-reviewed annotations. They are not a formal evidence hierarchy "
+        "and are not combined into a composite score. MSC denotes Musculin; mesenchymal stromal-cell papers fail "
+        "the identity gate."
     )
     paths = C.save_table(df, "table_S4_paperclip_rubric_audit", caption, footnotes)
     for k, p in paths.items():
@@ -432,43 +428,19 @@ def build_table_s7() -> dict:
 
 
 def build_table_s8() -> dict:
-    tiers = pd.read_csv(C.PAPERCLIP / "tf_evidence_tiers.csv")
-    if (C.PAPERCLIP / "corrected_tiers.csv").exists():
-        corr = pd.read_csv(C.PAPERCLIP / "corrected_tiers.csv")
-        if "final_usable_tier" in corr.columns:
-            tiers = tiers.drop(columns=["final_usable_tier"], errors="ignore").merge(
-                corr[["TF", "final_usable_tier"]], on="TF", how="left"
-            )
-    union = pd.read_csv(C.PUBDATA / "top25_union_primary.csv")
-    status = dict(zip(union.TF, union.status))
+    from .document import final_paperclip_tiers, assert_paperclip_model_counts
+
+    s8a_full = final_paperclip_tiers()
+    assert_paperclip_model_counts(s8a_full)
+    s8a = s8a_full[[
+        "candidate", "model_membership", "final_tier", "evidence_direction",
+        "strongest_supporting_paper", "concise_rationale", "human_review_status",
+    ]].rename(columns={"evidence_direction": "evidence_direction_where_interpretable"})
+
     judgements = pd.read_csv(C.PAPERCLIP / "paper_judgements.csv")
     entity = pd.read_csv(C.PAPERCLIP / "paperclip_entity_validation.csv")
-    # retrieval log for titles if available
     retr = pd.read_csv(C.PAPERCLIP / "paperclip_retrieval_log.csv") if (C.PAPERCLIP / "paperclip_retrieval_log.csv").exists() else None
 
-    s8a = tiers.copy()
-    s8a["model_membership"] = s8a.TF.map(status)
-    s8a = s8a.rename(columns={
-        "TF": "candidate",
-        "final_usable_tier": "final_tier",
-        "tier_rationale": "concise_rationale",
-        "key_paper_ids": "strongest_supporting_paper",
-    })
-    # direction where interpretable from judgements
-    dir_map = {}
-    for tf, g in judgements.groupby("TF"):
-        dirs = [d for d in g.direction.dropna().astype(str) if d and d.lower() not in {"nan", "none", "unknown"}]
-        dir_map[tf] = dirs[0] if dirs else "not_interpretable"
-    s8a["evidence_direction_where_interpretable"] = s8a.candidate.map(dir_map)
-    s8a["human_review_status"] = s8a["final_tier"].map(
-        lambda t: "spot_checked" if str(t) in {"strong", "moderate"} else "tier_assigned"
-    )
-    s8a = s8a[[
-        "candidate", "model_membership", "final_tier", "evidence_direction_where_interpretable",
-        "strongest_supporting_paper", "concise_rationale", "human_review_status",
-    ]]
-
-    # Record-level: merge judgements + entity
     s8b = judgements.merge(
         entity[[
             "TF", "paperclip_result_id", "retrieval_rank", "entity_eligible", "entity_match",
@@ -476,10 +448,8 @@ def build_table_s8() -> dict:
         ]],
         on=["TF", "paperclip_result_id"],
         how="left",
-        suffixes=("", "_ent"),
     )
     if retr is not None:
-        # try to attach title/year if columns exist
         title_cols = [c for c in retr.columns if c.lower() in {"title", "year", "publication_year", "doi"}]
         key = "result_id" if "result_id" in retr.columns else None
         if key and title_cols:
@@ -487,11 +457,11 @@ def build_table_s8() -> dict:
                 retr[[key] + title_cols].drop_duplicates(key),
                 left_on="paperclip_result_id", right_on=key, how="left",
             )
-    # truncate excerpts for submission safety
     if "supporting_excerpt" in s8b.columns:
         s8b["supporting_excerpt"] = s8b["supporting_excerpt"].astype(str).str.slice(0, 280)
     s8b["identity_gate_result"] = s8b.get("entity_eligible", pd.NA)
-    s8b["evidence_tier"] = s8b.TF.map(dict(zip(s8a.candidate, s8a.final_tier)))
+    tier_map = dict(zip(s8a.candidate, s8a.final_tier))
+    s8b["evidence_tier"] = s8b.TF.map(tier_map)
     s8b["deterministic_check_status"] = s8b.get("schema_valid", pd.NA)
     s8b["final_human_reviewed_disposition"] = s8b.get("human_entity_check", pd.NA)
     s8b = s8b.rename(columns={
@@ -500,15 +470,13 @@ def build_table_s8() -> dict:
         "paperclip_result_id": "paper_identifier",
         "rationale": "judge_rationale",
     })
+    s8b.insert(1, "query", s8b["candidate"].map(lambda t: f"{t} TCR inhibition"))
     keep = [c for c in [
-        "candidate", "result_position", "paper_identifier", "title", "year",
+        "candidate", "query", "result_position", "paper_identifier", "title", "year",
         "identity_gate_result", "evidence_tier", "relevant", "study_type",
         "supporting_excerpt", "judge_rationale", "deterministic_check_status",
-        "final_human_reviewed_disposition",
+        "final_human_reviewed_disposition", "entity_match", "entity_match_rationale",
     ] if c in s8b.columns]
-    # add query column
-    s8b.insert(1, "query", s8b["candidate"].map(lambda t: f"{t} TCR inhibition"))
-    keep = ["candidate", "query"] + [c for c in keep if c != "candidate"]
     s8b = s8b[keep]
     assert len(judgements) == 430
 
@@ -520,8 +488,9 @@ def build_table_s8() -> dict:
          "Table S8B. Paperclip record-level review (430 candidate-record rows)."),
     ):
         footnotes = (
-            "Excerpts are truncated for the submission document. Full machine-readable records remain in "
-            "the accompanying CSV and XLSX files. Literature tiers are audited provisional annotations."
+            "MSC denotes Musculin. Papers referring to mesenchymal stromal or stem cells fail the identity gate. "
+            "NR4A2 uses the audited final moderate tier. All final candidate-level tiers were human reviewed. "
+            "Excerpts are truncated for redistribution. Literature tiers are audited and human-reviewed annotations."
         )
         p = C.save_table(df, stem, title, footnotes)
         paths[stem] = p

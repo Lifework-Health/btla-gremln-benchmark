@@ -1,0 +1,13 @@
+Candidate,Classification,Reason
+CYCS,non_transcriptional,"cytochrome c; electron transport, not a TF"
+GAR1,non_transcriptional,H/ACA snoRNP component; not a TF
+GTF2A2,general_machinery,general transcription factor IIA; not sequence-specific
+GTF3C2,general_machinery,general transcription factor IIIC; not sequence-specific
+HIRIP3,chromatin_architectural,histone-chaperone-associated; not sequence-specific
+HMGN3,chromatin_architectural,HMGN nucleosome-binding; not sequence-specific
+KIF22,non_transcriptional,"kinesin motor protein, not a TF"
+SMAP2,non_transcriptional,ArfGAP; not a TF
+SNAPC4,general_machinery,snRNA-activating complex; not sequence-specific
+SRP9,non_transcriptional,"signal-recognition-particle subunit, not a TF"
+STAU2,non_transcriptional,Staufen dsRNA-binding protein; not a TF
+TRAF4,non_transcriptional,TNFR-associated adaptor; not a TF

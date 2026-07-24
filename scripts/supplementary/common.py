@@ -59,6 +59,12 @@ EXPECTED = {
 
 SHARED_TOP25 = ["CREM", "STAT1", "ZBTB32", "JUNB", "PRDM1", "IRF8", "PLAGL2"]
 
+# Audited Paperclip display overrides (presentation)
+PAPERCLIP_TIER_OVERRIDE = {
+    "MSC": "none",       # Musculin; mesenchymal stromal-cell papers fail identity gate
+    "NR4A2": "moderate", # audited final display tier (not missing)
+}
+
 FORBIDDEN_PHRASES = [
     "independent validation",
     "orthogonal validation",

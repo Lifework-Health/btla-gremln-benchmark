@@ -1,4 +1,4 @@
 Table S4. Paperclip evidence rubric and audit protocol.
 
 Notes.
-Literature tiers are audited provisional annotations. They are not a formal evidence hierarchy and are not combined into a composite score.
+Literature tiers are audited and human-reviewed annotations. They are not a formal evidence hierarchy and are not combined into a composite score. MSC denotes Musculin; mesenchymal stromal-cell papers fail the identity gate.

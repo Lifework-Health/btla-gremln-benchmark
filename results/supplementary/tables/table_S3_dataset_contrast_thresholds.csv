@@ -5,7 +5,7 @@ CRISPRi response definition,CD4 Perturb-seq DE stats,targeting vs NTC within con
 Stim8hr CRISPRi primary,CD4 Perturb-seq,as above,Stim8hr,as above,as above,Primary CRISPRi assessment,primary,QC-failed guides not scored as zero
 Stim48hr CRISPRi sensitivity,CD4 Perturb-seq,as above,Stim48hr,as above,as above,Time-point sensitivity,sensitivity,Same coverage rules as Stim8hr
 Stim8hr ∪ Stim48hr sensitivity,CD4 Perturb-seq,as above,union,as above,as above,Time-point sensitivity,sensitivity,Union of responsive targets across conditions
-Paperclip evidence tiers,literature retrieval + LLM judge,query: <TF> TCR inhibition,n/a,rubric tiers strong/moderate/weak/none,n/a,Audited provisional literature annotation,primary (audited),Identity gate before tier assignment. Human review of strong/moderate
+Paperclip evidence tiers,literature retrieval + LLM judge,query: <TF> TCR inhibition,n/a,rubric tiers strong/moderate/weak/none,n/a,Audited and human-reviewed literature annotation,primary,Identity gate before tier assignment. All final candidate-level tiers human reviewed
 Activation-associated mRNA context,BTLA transcriptomics,TCR vs unstimulated,primary 4 h,adjusted p < 0.05,|log2FC| ≥ 0.585,Contextual mRNA only,primary,Not an incremental BTLA effect
 Incremental BTLA mRNA,BTLA transcriptomics,BTLA+TCR vs TCR,4 h,adjusted p < 0.05,|log2FC| ≥ 0.585,Incremental BTLA transcriptomic effect,primary,Combined BTLA+TCR vs unstimulated contrast unavailable and not reconstructed
 Whole-protein association,BTLA proteomics,BTLA+TCR vs TCR,primary time points per assay,adjusted p < 0.05,|log2FC| > log2(1.3),Separate molecular association,primary,Missing coverage ≠ measured without signal

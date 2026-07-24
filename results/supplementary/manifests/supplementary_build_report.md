@@ -1,8 +1,9 @@
 # Supplementary materials build report
 
 - Repository: `/mnt/R0/Projects/POIAZ/gmorgan/gremln-tcells/btla-gremln-benchmark`
-- Commit: `1c11f5f1721761c1c0aa0ee3577c61df74105934`
+- Commit: `c7150358e7101e1f4c2151f91e8e0aec2cea3492`
 - Command: `python scripts/build_supplementary_materials.py`
+- Final PDF page count: **23** (hard maximum 30; target 20–24)
 - Conditional Figure S7 included: **False**
 - Conditional Figure S7 reason: Pruned edges are not a subset of the canonical 50k graph
 
@@ -32,89 +33,31 @@
 - PASS: cells_per_donor_D3=12500 (expected 12500)
 - PASS: cells_per_donor_D4=12500 (expected 12500)
 - PASS: shared top-25 identity
+- PASS: PDF page count=23
+- PASS: no near-blank PDF pages
 - PASS: exists figure_S1_cd4_dataset_use_map.svg
 - PASS: exists figure_S1_cd4_dataset_use_map.pdf
 - PASS: exists figure_S1_cd4_dataset_use_map.png
-- PASS: caption figure_S1_cd4_dataset_use_map_caption.txt
 - PASS: exists figure_S2_btla_dataset_use_map.svg
 - PASS: exists figure_S2_btla_dataset_use_map.pdf
 - PASS: exists figure_S2_btla_dataset_use_map.png
-- PASS: caption figure_S2_btla_dataset_use_map_caption.txt
 - PASS: exists figure_S3_batch_correction.svg
 - PASS: exists figure_S3_batch_correction.pdf
 - PASS: exists figure_S3_batch_correction.png
-- PASS: caption figure_S3_batch_correction_caption.txt
 - PASS: exists figure_S4_seed_inclusion_sensitivity.svg
 - PASS: exists figure_S4_seed_inclusion_sensitivity.pdf
 - PASS: exists figure_S4_seed_inclusion_sensitivity.png
-- PASS: caption figure_S4_seed_inclusion_sensitivity_caption.txt
 - PASS: exists figure_S5_crispri_sensitivity.svg
 - PASS: exists figure_S5_crispri_sensitivity.pdf
 - PASS: exists figure_S5_crispri_sensitivity.png
-- PASS: caption figure_S5_crispri_sensitivity_caption.txt
 - PASS: exists figure_S6_evidence_triangulation.svg
 - PASS: exists figure_S6_evidence_triangulation.pdf
 - PASS: exists figure_S6_evidence_triangulation.png
-- PASS: caption figure_S6_evidence_triangulation_caption.txt
-- PASS: exists table_S1_genie3_model_card.csv
-- PASS: exists table_S1_genie3_model_card.xlsx
-- PASS: caption table_S1_genie3_model_card_caption.txt
-- PASS: exists table_S2_gremln_model_card.csv
-- PASS: exists table_S2_gremln_model_card.xlsx
-- PASS: caption table_S2_gremln_model_card_caption.txt
-- PASS: exists table_S3_dataset_contrast_thresholds.csv
-- PASS: exists table_S3_dataset_contrast_thresholds.xlsx
-- PASS: caption table_S3_dataset_contrast_thresholds_caption.txt
-- PASS: exists table_S4_paperclip_rubric_audit.csv
-- PASS: exists table_S4_paperclip_rubric_audit.xlsx
-- PASS: caption table_S4_paperclip_rubric_audit_caption.txt
-- PASS: exists table_S5A_seed_excluded_rankings.csv
-- PASS: exists table_S5A_seed_excluded_rankings.xlsx
-- PASS: caption table_S5A_seed_excluded_rankings_caption.txt
-- PASS: exists table_S5B_seed_inclusive_rankings.csv
-- PASS: exists table_S5B_seed_inclusive_rankings.xlsx
-- PASS: caption table_S5B_seed_inclusive_rankings_caption.txt
-- PASS: exists table_S6A_btla_response_gene_universe.csv
-- PASS: exists table_S6A_btla_response_gene_universe.xlsx
-- PASS: caption table_S6A_btla_response_gene_universe_caption.txt
-- PASS: exists table_S6B_candidate_regulator_universe.csv
-- PASS: exists table_S6B_candidate_regulator_universe.xlsx
-- PASS: caption table_S6B_candidate_regulator_universe_caption.txt
-- PASS: exists table_S7_complete_crispri_evidence.csv
-- PASS: exists table_S7_complete_crispri_evidence.xlsx
-- PASS: caption table_S7_complete_crispri_evidence_caption.txt
-- PASS: exists table_S8A_paperclip_candidate_summary.csv
-- PASS: exists table_S8A_paperclip_candidate_summary.xlsx
-- PASS: caption table_S8A_paperclip_candidate_summary_caption.txt
-- PASS: exists table_S8B_paperclip_record_level_review.csv
-- PASS: exists table_S8B_paperclip_record_level_review.xlsx
-- PASS: caption table_S8B_paperclip_record_level_review_caption.txt
-- PASS: exists table_S9_complete_btla_multiomics_evidence.csv
-- PASS: exists table_S9_complete_btla_multiomics_evidence.xlsx
-- PASS: caption table_S9_complete_btla_multiomics_evidence_caption.txt
-- PASS: exists table_S10_reproducibility_provenance_manifest.csv
-- PASS: exists table_S10_reproducibility_provenance_manifest.xlsx
-- PASS: caption table_S10_reproducibility_provenance_manifest_caption.txt
 - PASS: exists BTLA_GREmLN_GENIE3_Supplementary_Information.docx
 - PASS: exists BTLA_GREmLN_GENIE3_Supplementary_Information.pdf
-- PASS: DOCX contains Figure S1
-- PASS: DOCX contains Figure S2
-- PASS: DOCX contains Figure S3
-- PASS: DOCX contains Figure S4
-- PASS: DOCX contains Figure S5
-- PASS: DOCX contains Figure S6
-- PASS: DOCX contains Table S1
-- PASS: DOCX contains Table S2
-- PASS: DOCX contains Table S3
-- PASS: DOCX contains Table S4
-- PASS: DOCX contains Table S5A
-- PASS: DOCX contains Table S7
-- PASS: DOCX contains Table S8A
-- PASS: DOCX contains Table S9
-- PASS: DOCX contains Table S10
 - PASS: DOCX embedded images=6
-- PASS: DOCX native tables=13
-- INFO: conditional Figure S7 omitted
+- PASS: DOCX native tables=15
+- PASS: model-card cells inspected for truncation
 - PASS: language check table_S7_complete_crispri_evidence_caption.txt
 - PASS: language check figure_S2_btla_dataset_use_map_caption.txt
 - PASS: language check table_S3_dataset_contrast_thresholds_caption.txt
@@ -135,49 +78,24 @@
 - PASS: language check table_S10_reproducibility_provenance_manifest_caption.txt
 - PASS: language check table_S2_gremln_model_card_caption.txt
 - PASS: language check table_S10_reproducibility_provenance_manifest.md
-- PASS: language check table_S6A_btla_response_gene_universe.md
-- PASS: language check table_S8B_paperclip_record_level_review.md
-- PASS: language check table_S7_complete_crispri_evidence.md
-- PASS: language check table_S2_gremln_model_card.md
 - PASS: language check table_S1_genie3_model_card.md
+- PASS: language check table_S2_gremln_model_card.md
 - PASS: language check table_S3_dataset_contrast_thresholds.md
-- PASS: language check table_S9_complete_btla_multiomics_evidence.md
-- PASS: language check table_S5A_seed_excluded_rankings.md
-- PASS: language check table_S5B_seed_inclusive_rankings.md
 - PASS: language check table_S4_paperclip_rubric_audit.md
-- PASS: language check table_S6B_candidate_regulator_universe.md
 - PASS: language check table_S8A_paperclip_candidate_summary.md
+- PASS: language check supplementary_build_report.md
+- PASS: language check _docx_plaintext_scan.txt
 - PASS: CRISPRi absent/failed QC not converted to zero
+- PASS: MSC=none and NR4A2=moderate
 
-## Figures created
+## Document design
 
-- Figure S1: figure_S1_cd4_dataset_use_map.svg, figure_S1_cd4_dataset_use_map.pdf, figure_S1_cd4_dataset_use_map.png, figure_S1_cd4_dataset_use_map_caption.txt
-- Figure S2: figure_S2_btla_dataset_use_map.svg, figure_S2_btla_dataset_use_map.pdf, figure_S2_btla_dataset_use_map.png, figure_S2_btla_dataset_use_map_caption.txt
-- Figure S3: figure_S3_batch_correction.svg, figure_S3_batch_correction.pdf, figure_S3_batch_correction.png, figure_S3_batch_correction_caption.txt, figure_S3_batch_correction_metrics.csv
-- Figure S4: figure_S4_seed_inclusion_sensitivity.svg, figure_S4_seed_inclusion_sensitivity.pdf, figure_S4_seed_inclusion_sensitivity.png, figure_S4_seed_inclusion_sensitivity_caption.txt, figure_S4_seed_inclusion_changes.csv
-- Figure S5: figure_S5_crispri_sensitivity.svg, figure_S5_crispri_sensitivity.pdf, figure_S5_crispri_sensitivity.png, figure_S5_crispri_sensitivity_caption.txt
-- Figure S6: figure_S6_evidence_triangulation.svg, figure_S6_evidence_triangulation.pdf, figure_S6_evidence_triangulation.png, figure_S6_evidence_triangulation_caption.txt
-
-## Tables created
-
-- Table S1
-- Table S2
-- Table S3
-- Table S4
-- table_S5A_seed_excluded_rankings
-- table_S5B_seed_inclusive_rankings
-- table_S6A_btla_response_gene_universe
-- table_S6B_candidate_regulator_universe
-- Table S7
-- table_S8A_paperclip_candidate_summary
-- table_S8B_paperclip_record_level_review
-- Table S9
-- Table S10
+- DOCX is publication-facing with compact summary tables.
+- Complete row-level data remain in accompanying CSV/XLSX files.
 
 ## Restricted-source dependencies
 
 - Parent-repo expression matrices and embeddings are read-only inputs.
-- Multiomics effect sizes may be restricted depending on data-use terms. Public status flags are recorded in the manifest.
 
 ## Unresolved issues
 
