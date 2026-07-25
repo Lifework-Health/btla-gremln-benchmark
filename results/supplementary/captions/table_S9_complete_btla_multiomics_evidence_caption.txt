@@ -1,4 +1,0 @@
-Table S9. Complete BTLA multiomics evidence for the 43-candidate union.
-
-Notes.
-Candidate mRNA is contextual. Whole-protein and phosphosite results are separate molecular associations. Phosphosite direction is not interpreted as activation or inhibition. Missing assay coverage remains distinct from measured without a qualifying signal. Some effect-size fields may be omitted or restricted depending on data-use terms.

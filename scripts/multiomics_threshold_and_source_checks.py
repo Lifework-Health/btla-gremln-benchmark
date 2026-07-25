@@ -22,8 +22,8 @@ HARM_LOG2 = math.log2(1.5)      # 0.585 harmonised sensitivity
 MS_TPS = ["2mn", "20mn", "4h", "24h"]
 ACUTE = {"2mn", "20mn"}
 
-GM = Path("/mnt/R0/Projects/POIAZ/gmorgan/gremln-tcells/data/multiomics")
-VT = Path("/mnt/R0/Projects/POIAZ/Viet/BulkFormer/BTLA_CSLS_multiomics/data/multiomics")
+GM = Path(os.environ.get("BTLA_MULTIIMICS_GM", "")).expanduser()
+VT = Path(os.environ.get("BTLA_MULTIIMICS_VT", "")).expanduser()
 
 GM_FILES = {
     "transcriptomics": GM / "Transcriptomics/@Transcriptomics/Tables/DEG_wide_statistics.xlsx",

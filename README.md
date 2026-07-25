@@ -1,120 +1,144 @@
 # btla-gremln-benchmark
 
-**Benchmarking GREmLN against GENIE3 for BTLA-response transcription-factor prioritisation using orthogonal CRISPRi validation.**
+Public code and reproducibility scaffolding for comparing **GREmLN** against the
+**GENIE3** regulatory graph supplied as its prior for BTLA-response transcription-factor
+prioritisation in human CD4⁺ T cells.
 
-> Status: **report draft (`v1.0.0-report-draft`).** Code is public; **BTLA data are access-restricted
-> and not redistributed here** (see [`data/README.md`](data/README.md)). This is a clean,
-> publication-facing extract of a larger development archive.
+> **Publication gate:** written BTLA publication / redistribution clearance has
+> **not** been recorded. This release is **code-and-public-data-only**.
+> See [`release/BTLA_PUBLICATION_CLEARANCE.md`](release/BTLA_PUBLICATION_CLEARANCE.md).
 
 ## Scientific question
 
-Does the graph-aware single-cell foundation model **GREmLN** prioritise the transcription-factor
-(TF) regulators of the **BTLA cross-linking response** in human CD4⁺ T cells more accurately than
-classical co-expression network inference (**GENIE3**), when judged against *orthogonal*
-perturbation data?
+Does GREmLN add biological prioritisation value beyond the GENIE3 regulatory graph
+supplied as its prior?
 
-## What is compared
+## Models compared
 
-Two models built on the **same** regulatory graph:
+| Model | Role |
+|---|---|
+| **GENIE3** | Tree-based co-expression graph inference on ComBat-adjusted expression |
+| **GREmLN** | Graph-aware transcriptomic foundation model run on matching pre-ComBat expression with the **mapped GENIE3 graph as prior** |
 
-1. **GENIE3 (masked, raw)** — a 50,000-edge CD4 co-expression GRN inferred from donor-adjusted
-   (ComBat) expression. TFs scored by **summed outgoing TF→BTLA-DEG edge weight**.
-2. **GREmLN (masked prior)** — the GREmLN foundation model run zero-shot on the *pre-ComBat*
-   log1p-CPM expression of the same cells, using the masked GENIE3 graph as its **regulatory
-   prior**. TFs scored by **CSLS** (k=10) BTLA-seed neighbour count.
+This is a **graph-prior value-add** comparison, not a comparison of two independent
+methods on identical numerical inputs, and not a claim that the models are equivalent.
 
-This measures the value of the GREmLN embedding procedure *given the GENIE3 prior* — **not** two
-independent methods on identical numerical inputs.
+## Data resources
 
-## Main conclusion
+- **Public CD4 Perturb-seq:** [CZI genome-scale T-cell Perturb-seq](https://virtualcellmodels.cziscience.com/dataset/genome-scale-tcell-perturb-seq)
+- **GREmLN model / repository:** [GREmLN model page](https://virtualcellmodels.cziscience.com/model/gremln) · [czi-ai/GREmLN](https://github.com/czi-ai/GREmLN)
+- **BTLA study data:** access-restricted; not redistributed here ([`data/README.md`](data/README.md))
 
-Over the common 334-TF universe the two rankings are moderately correlated (Spearman ρ ≈ 0.46) and
-share 7/25 primary (seed-excluded) candidate TFs. On the keystone **CD4 CRISPRi Perturb-seq**
-validation, functional target-response support is modest and comparable (mean confirmed-target
-fraction 0.049 GREmLN vs 0.054 GENIE3); **neither method meets the superiority decision rule
-specified for the comparison.** We report a prioritised, evidence-tiered BTLA-response TF shortlist
-rather than a single winner. Held-out seed-TF recovery is **supplementary only** (pending a
-leakage/asymmetry audit) and does not contribute to the verdict.
+## Benchmark design (canonical construction)
+
+Public, clearance-independent construction facts:
+
+- 50,000 quality-controlled **targeting** CD4 T cells
+- 8 h stimulated condition (Stim8hr)
+- 12,500 cells per donor × four donors
+- 4,000 highly variable genes
+- GENIE3 used ComBat-adjusted expression
+- GREmLN used the corresponding pre-ComBat expression
+- GREmLN received the mapped GENIE3 graph as its prior
+- Non-targeting controls were **excluded** from model construction
+
+Benchmark design after rankings are fixed uses internal CRISPRi corroboration,
+audited human-reviewed literature evidence, and BTLA study molecular associations
+when authorised users regenerate them locally. Missing coverage is not negative
+evidence. No composite score is constructed. No formal equivalence test is performed.
+
+BTLA-derived counts, candidate identities, effect sizes and conclusions are
+**withheld** from this public README until written clearance is recorded.
+
+## Main findings
+
+Public documentation does **not** republish BTLA-derived numerical findings while
+clearance is unresolved. Authorised analyses follow the framing that:
+
+- CRISPRi is **internal perturbational corroboration** (not orthogonal or independent validation)
+- Paperclip literature evidence is audited and human-reviewed (not “provisional”)
+- Activation-associated mRNA is contextual
+- Protein and phosphosite results are **separate** molecular associations
+- Superiority requires consistent advantage across evidence streams; none is asserted here without clearance
 
 ## Repository structure
 
 ```
 btla-gremln-benchmark/
-├── README.md                     # this file
-├── LICENSE                       # MIT (code only; see file for data/submodule scope)
+├── README.md
+├── LICENSE                         # MIT for repository code only
+├── THIRD_PARTY_NOTICES.md
 ├── CITATION.cff
-├── environment.yml               # conda env (fresh build)
-├── requirements-lock.txt         # exact pinned versions (reproduce released outputs)
-├── .gitmodules                   # pins third_party/GREmLN at a fixed commit
-├── config/benchmark_config.yaml  # all parameters + relative paths (no absolute paths)
-├── data/
-│   ├── README.md                 # data provenance, access, publication gate
-│   ├── manifests/                # inputs_manifest.csv (checksums, dims, source, access)
-│   └── derived/                  # small permitted derived tables (post-clearance)
-├── resources/human_tfs_pySCENIC.txt
-├── notebooks/
-│   ├── 01_build_genie3_cd4_masked.ipynb
-│   ├── 02_build_gremln_from_masked_genie3_prior.ipynb
-│   └── 03_benchmark_btla_tf_prioritisation.ipynb
-├── scripts/bench_utils.py        # small IO/plot/linear-algebra helpers only
-├── results/{model_registry,tables,figures}/   # mostly regenerated (gitignored until clearance)
-├── report/btla_gremln_benchmark.md
-└── third_party/GREmLN/           # submodule, pinned commit
+├── environment.yml
+├── requirements-lock.txt
+├── config/benchmark_config.yaml
+├── data/                           # manifests + access rules (no raw BTLA data)
+├── resources/                      # public TF list
+├── notebooks/                      # 01–04 construction / benchmark / figures
+├── scripts/                        # build and audit helpers
+├── manuscript/                     # gated manuscript build entry point
+├── supplementary/                  # gated supplementary build entry point
+├── archive/                        # superseded development-report notice
+├── release/                        # clearance, checklist, manifests, audits
+└── third_party/GREmLN/             # pinned submodule
 ```
 
-## Environment
+## Reproduction instructions
 
 ```bash
-git clone --recurse-submodules <repo-url>
+git clone --recurse-submodules git@github.com:Lifework-Health/btla-gremln-benchmark.git
 cd btla-gremln-benchmark
 conda env create -f environment.yml
 conda activate btla-gremln-benchmark
-# GPU PyTorch (notebook 02 only) — install the build matching your CUDA, e.g.:
+# GPU PyTorch for notebook 02 (match your CUDA), e.g.:
 pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
 ```
 
-If you already cloned without submodules: `git submodule update --init --recursive`.
+Public stages:
 
-## Data access
+1. Obtain CD4 Perturb-seq and the GREmLN checkpoint ([`data/README.md`](data/README.md)).
+2. Run notebooks `01` → `02` for public model construction.
+3. Notebooks `03`–`04` and supplementary/manuscript builds require authorised BTLA inputs.
 
-See [`data/README.md`](data/README.md). Briefly: the CD4 Perturb-seq data are public (CZI, MIT);
-the GREmLN checkpoint is public (large, download separately); the **BTLA transcriptomic/multi-omic
-data are access-restricted** and gated behind a publication-permission review. No BTLA source or
-restricted derived files are committed.
+Gated builds (expected without clearance):
 
-## Notebook execution order, runtime, outputs
+```bash
+python manuscript/build_manuscript.py
+# -> exits 0 with WITHHELD_PENDING_BTLA_CLEARANCE
 
-| # | Notebook | Does | Needs | Runtime |
-|---|---|---|---|---|
-| 01 | `01_build_genie3_cd4_masked.ipynb` | CD4 NTC selection, donor/batch audit, normalisation, ComBat masking, TF universe, GENIE3 → 50k-edge graph, model registry, SCENIC top-50k sensitivity | CD4 Perturb-seq NTC cells | Hours (GENIE3) — reuse cell loads the persisted graph |
-| 02 | `02_build_gremln_from_masked_genie3_prior.ipynb` | Checkpoint provenance, expression-input rationale, graph-prior + vocab/tokenizer, GREmLN gene-embedding inference, CSLS, coverage audit, saved embeddings/registry | GREmLN checkpoint, GPU | ~minutes on GPU — reuse cell loads saved embeddings |
-| 03 | `03_benchmark_btla_tf_prioritisation.ipynb` | BTLA panel (249), common TF universe, **seed-excluded primary** + seed-inclusive context rankings, top-25 comparison, overlap/rank correlation, CD4 CRISPRi, Paperclip, independent-vs-derived multi-omics, SCENIC summary, all report figures/tables, restrained verdict | outputs of 01 + 02 | CPU, minutes |
+python supplementary/build_supplementary_materials.py
+# -> exits 0 with WITHHELD_PENDING_BTLA_CLEARANCE
+```
 
-Execution is controlled by a `DATA_ROOT` (env var / config) pointing at the obtained data and the
-regenerated artifacts of the previous notebook. Heavy steps (GENIE3 inference, GPU embedding) are
-behind a `REGENERATE` flag; by default the notebooks **reuse validated artifacts** and run quickly.
+Restricted stages stop with a clear access message; they do not imply a broken repository.
 
-## Expected outputs
+## Public versus restricted outputs
 
-`results/tables/` (TF rankings, top-25 comparison, rank correlation, CRISPRi validation, integrated
-evidence, candidate audit), `results/figures/` (top-25 comparison, overlap, CRISPRi target-response,
-multi-omics heatmap, coverage; held-out recovery is supplementary), `results/model_registry/`
-(provenance). Most are regenerated locally and remain untracked until BTLA data clearance.
+| Public | Restricted / withheld |
+|---|---|
+| Code, configs, manifests, model-registry provenance | BTLA source transcriptomics / proteomics / phosphoproteomics |
+| GENIE3 / GREmLN construction workflow | BTLA-derived figures, tables, rankings |
+| CD4 Perturb-seq download instructions | Manuscript PDF; supplementary PDF/DOCX |
+| GREmLN submodule + checkpoint download instructions | Effect sizes; phosphosite IDs; candidate-level joins |
+| Release clearance / audit documents | Anything prohibited by `data/README.md` |
 
-## Reproduction status
+## Manuscript and supplementary files
 
-* **Fully reproducible with public data:** submodule pin, environment, GENIE3 graph construction,
-  GREmLN inference (given the public checkpoint + CD4 Perturb-seq download).
-* **Requires restricted data:** the BTLA panel and multi-omics joins, hence the final benchmark
-  tables/figures. These regenerate once BTLA data access is granted.
-* **Not part of the verdict:** held-out seed-TF recovery (supplementary; pending audit).
+Canonical paths (populated only after clearance):
 
-## License and citations
+- `manuscript/manuscript.md`
+- `manuscript/output/BTLA_GREmLN_GENIE3_manuscript.pdf`
+- `supplementary/BTLA_GREmLN_GENIE3_Supplementary_Information.pdf`
+- `supplementary/BTLA_GREmLN_GENIE3_Supplementary_Information.docx`
 
-Code: MIT (see `LICENSE`). `third_party/GREmLN` and the datasets keep their own licenses. Please
-cite this repository (`CITATION.cff`) and the GREmLN, GENIE3, CSLS and CZI Perturb-seq sources.
+Presently withheld: see `release/BTLA_PUBLICATION_CLEARANCE.md`.
 
-## BTLA data access restrictions
+## Citation
 
-BTLA transcriptomic and multi-omic data are **not** included and **not** redistributable here. The
-benchmark's BTLA-dependent outputs can only be regenerated by users with authorised access.
+See [`CITATION.cff`](CITATION.cff). Please also cite GREmLN, GENIE3, CSLS and the
+CZI Perturb-seq resource as appropriate.
+
+## Licence
+
+Repository code: MIT (`LICENSE`). GREmLN, datasets and uncleared BTLA materials
+retain separate terms (`THIRD_PARTY_NOTICES.md`).

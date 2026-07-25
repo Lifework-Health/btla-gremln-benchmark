@@ -12,7 +12,6 @@ __pycache__/
 .vscode/
 
 # ---- Large / restricted data (never commit) ----
-# Raw single-cell matrices, checkpoints, embeddings, large intermediates.
 *.h5ad
 *.ckpt
 *.pt
@@ -22,35 +21,51 @@ data/raw/
 data/derived/*.h5ad
 results/**/embeddings/
 
-# ---- BTLA source data (access-restricted; publication permission pending) ----
-# Do NOT commit BTLA transcriptomic/multi-omic source or restricted derived files.
+# ---- BTLA source data (access-restricted; publication clearance not recorded) ----
 data/btla_source/
 **/btla_source*
+**/local_restricted/
+results/multiomics/**/local_restricted/
 
-# ---- logs / scratch ----
+# ---- logs / scratch / private paths ----
 logs/
 *.log
 tmp/
+.release-worktrees/
 
-# ---- regenerated / BTLA-derived outputs (untracked until data clearance) ----
-# The notebooks regenerate these locally; they expose BTLA-derived results, so they are
-# not committed. Provenance (results/model_registry/*_model_registry.csv, *_audit.csv) IS tracked.
+# ---- regenerated / BTLA-derived outputs (untracked until written clearance) ----
 results/tables/
 results/figures/
 results/publication_data/
 results/publication_assets/
 results/model_registry/benchmark_summary.json
-# locally-executed copies kept for review, not committed:
+results/supplementary/documents/
+results/supplementary/figures/
+results/supplementary/tables/
+results/multiomics/
+results/paperclip/
 notebooks/executed/
 
-# paperclip scratch search dumps
+# paperclip scratch / raw payloads (may contain copyrighted full text)
 results/paperclip/_raw_search*.txt
+results/paperclip/**/raw/
+results/paperclip/**/entity_raw_outputs/
+results/paperclip/**/judge_raw_outputs/
+results/paperclip/**/judge_rerun_outputs/
 
-# paperclip v2 raw responses (may contain copyrighted abstracts/snippets/full text)
-# Commit the SHA256 manifest (paperclip_raw_manifest.csv) instead of the raw payloads.
-results/paperclip/v2_tcr_inhibition/raw/
-
-# multiomics audit: restricted full tables (effect sizes, phosphosite residues, per-target
-# direction). Commit only the redacted status tables + provenance hashes alongside them.
-**/local_restricted/
-results/multiomics/**/local_restricted/
+# gated manuscript / supplementary binaries until clearance
+manuscript/output/*.pdf
+manuscript/figures/*.png
+manuscript/figures/*.pdf
+manuscript/figures/*.svg
+manuscript/tables/*.png
+manuscript/tables/*.pdf
+manuscript/tables/*.svg
+manuscript/manuscript.md
+supplementary/*.pdf
+supplementary/*.docx
+supplementary/figures/
+supplementary/tables/
+manuscript/output/build_status.json
+supplementary/manifests/build_status.json
+.venv-release/

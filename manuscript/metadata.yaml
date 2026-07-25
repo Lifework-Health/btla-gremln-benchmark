@@ -1,0 +1,8 @@
+title: "Do graph aware transcriptomic models add value beyond their regulatory graph priors?"
+authors:
+  - Gareth Morgan
+  - Viet Tran
+  - Vadim Zhernovkov
+status: withheld_pending_btla_clearance
+repository: https://github.com/Lifework-Health/btla-gremln-benchmark
+clearance_file: release/BTLA_PUBLICATION_CLEARANCE.md

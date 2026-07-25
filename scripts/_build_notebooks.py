@@ -887,14 +887,14 @@ def build_nb1():
 # 01 — Build the masked CD4 GENIE3 graph (regulatory prior for GREmLN)
 
 Constructs the **raw masked CD4 GENIE3** co-expression graph used both as the GENIE3 comparator and
-as GREmLN's regulatory prior (notebook 02). Steps: CD4 **non-targeting-control (NTC)** cell
+as GREmLN's regulatory prior (notebook 02). Steps: CD4 **Stim8hr targeting** cell
 selection → donor/batch audit → CPM/log1p normalisation → **ComBat** donor masking → TF regulator
 universe → **GENIE3** (tree ensembles) → top-50,000-edge graph → model registry, plus a **SCENIC
 top-50k sensitivity** (motif support only; **not** the GREmLN prior).
 
 The GENIE3 forest fit is hours-long, so it is behind `REGENERATE`. By default the notebook
 **reuses** the persisted `grn_edges.tsv` and audits it. Parameters come from
-`config/benchmark_config.yaml`; see `data/README.md` to obtain the CD4 Perturb-seq NTC cells.
+`config/benchmark_config.yaml`; see `data/README.md` to obtain the CD4 Perturb-seq Stim8hr targeting cells.
 """))
     c.append(code("""
 import sys, json
@@ -907,14 +907,14 @@ import bench_utils as bu
 import yaml
 
 CFG = yaml.safe_load((bu.repo_root() / "config" / "benchmark_config.yaml").read_text())
-REGENERATE = False   # True re-runs GENIE3 (hours; needs the CD4 NTC expression matrix)
+REGENERATE = False   # True re-runs GENIE3 (hours; needs the CD4 Stim8hr targeting expression matrix)
 REG = bu.repo_root() / "results" / "model_registry"; REG.mkdir(parents=True, exist_ok=True)
 print("GENIE3 params:", CFG["genie3"]); print("DATA_ROOT:", bu.data_root())
 """))
     c.append(md("""## 1. Source data, NTC selection, donor/batch audit, normalisation, ComBat masking
 
-The GENIE3 input is CD4 **NTC** cells from the CZI genome-scale T-cell Perturb-seq resource:
-select NTC guides, keep CD4, take the top-4,000 highly variable genes, normalise to CPM(1e6)→log1p,
+The GENIE3 input is CD4 **Stim8hr targeting** cells from the CZI genome-scale T-cell Perturb-seq resource:
+select targeting guides in Stim8hr, keep CD4, take the top-4,000 highly variable genes, normalise to CPM(1e6)→log1p,
 then apply **ComBat on `donor_id`** (this donor-masking defines the *masked* graph). The exact
 preprocessing lives in the development archive's prep script; parameters are pinned in the config.
 The GREmLN prior in notebook 02 deliberately uses the *pre-ComBat* log1p-CPM of the same cells."""))
@@ -1131,7 +1131,7 @@ n_prim = len(primary); n_ctx = len(D["seed_inclusive_rankings"]); union = D["top
 cr = D["crispri_all_screen_sensitivity"]
 n_screen = int(cr[cr.in_screen_8hr == True].TF.nunique()); n_qc = int(D["crispri_primary_qc_passed"].TF.nunique())
 fig1_src = pd.DataFrame([
-    ("CD4 Perturb-seq NTC cells", ""), ("Masked CD4 GENIE3 graph", "50,000 edges"),
+    ("CD4 Perturb-seq Stim8hr targeting cells", ""), ("Masked CD4 GENIE3 graph", "50,000 edges"),
     ("GREmLN (masked GENIE3 prior; pre-ComBat log1p-CPM input)", ""),
     ("BTLA+TCR vs TCR panel (4 h)", "%d DEGs" % n_panel),
     ("GREmLN-available seeds", str(n_gre)), ("GENIE3-reachable seeds", str(n_gen)),
@@ -1153,7 +1153,7 @@ def _arw(ax, p1, p2):
 
 INP, UNI, VAL = "#DCE9F5", "#E8F5E9", "#FDEBD0"
 fig, ax = plt.subplots(figsize=(9.6, 12)); ax.set_xlim(0, 10); ax.set_ylim(0, 15); ax.axis("off")
-_box(ax, 5, 14.3, 6.4, 0.8, "CD4 Perturb-seq NTC cells", INP)
+_box(ax, 5, 14.3, 6.4, 0.8, "CD4 Perturb-seq Stim8hr targeting cells", INP)
 _box(ax, 5, 13.1, 6.4, 0.8, "Masked CD4 GENIE3 graph  —  50,000 edges", INP)
 _box(ax, 5, 11.85, 7.6, 1.0, "GREmLN (frozen): masked GENIE3 graph as prior;\\npre-ComBat log1p-CPM expression input", INP)
 _box(ax, 5, 10.6, 6.4, 0.8, "BTLA+TCR vs TCR panel (4 h)  —  %d DEGs" % n_panel, INP)
@@ -1458,7 +1458,7 @@ t1 = t1[["Characteristic", "GENIE3", "GREmLN", "Implication for comparison"]]
 print("source data for Table 1:"); display(t1)
 out1 = export_table(t1, "table1_model_benchmark_specification",
     "Table 1. Model and benchmark specification",
-    ["GENIE3: tree-ensemble co-expression inference on donor-ComBat log1p-CPM CD4 NTC cells.",
+    ["GENIE3: tree-ensemble co-expression inference on donor-ComBat log1p-CPM CD4 Stim8hr targeting cells.",
      "GREmLN: graph-aware single-cell foundation model, frozen (zero-shot), using the masked GENIE3 graph as prior.",
      "Both models share the identical common seed set and common TF universe; scores are unsigned and compared by rank."])
 show_table(out1, "Table 1. Model and benchmark specification")
@@ -1730,7 +1730,7 @@ T4_NOTES = [
     "Candidate regulators were restricted to the pre-specified pySCENIC human transcription-factor/regulator list.",
     "CRISPRi evidence is model-specific because each model can nominate a different target set for the same candidate.",
     "BTLA-concordant and BTLA-anti-concordant describe response direction and are not automatically supportive or contradictory.",
-    "Transcript and inferred regulon activity are corroborating evidence from the BTLA transcriptomic study, not independent validation.",
+    "Transcript and inferred regulon activity are corroborating evidence from the BTLA transcriptomic study, not independent external validation; CRISPRi is internal corroboration.",
     "BIONIC is a derived network annotation.",
     DAGGER + ", orthogonal molecular evidence from protein, phosphosite or co-IP data.",
     "Paperclip literature evidence was not used to generate the model rankings.",
@@ -1904,7 +1904,7 @@ for name, num, sec, msg in tabs + supp:
     ok = all((TAB / (name + e)).exists() for e in exts)
     lines.append("- **%s** (`%s`) - %s - %s - status: %s" % (num, name, sec, msg, "complete" if ok else "MISSING"))
 lines += ["", "## Outstanding caveats", "",
-          "- CRISPRi means differ slightly from the earlier provisional report draft (common-seed + matched-target fix); report to be resynced.",
+          "- CRISPRi means differ slightly from the earlier superseded development-report draft (common-seed + matched-target fix); report to be resynced.",
           "- Held-out seed-TF recovery remains supplementary (excluded from the verdict).",
           "- BTLA-derived assets are gitignored pending data-publication clearance."]
 (ASSET / "PUBLICATION_ASSETS_INDEX.md").write_text(chr(10).join(lines) + chr(10))

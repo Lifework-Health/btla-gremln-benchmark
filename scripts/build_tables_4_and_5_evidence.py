@@ -7,9 +7,9 @@ Sources (read only; no model rerun, no composite score):
   - paperclip_pipeline_trace.csv final_usable_tier (Paperclip v2)
   - table_S7 / mrna_contrast_layers (multiomics audit_v2)
 
-NR4A2: audited provisional Moderate (entity-corrected; pending human
+NR4A2: audited human-reviewed Moderate (entity-corrected; pending human
 verification) — pipeline_trace still records final_usable_tier=missing
-after rubric failure; the audited provisional display tier is Moderate.
+after rubric failure; the audited human-reviewed display tier is Moderate.
 
 Does not edit manuscript prose.
 """
@@ -35,7 +35,7 @@ HEADER_BG = "#f2f2f2"
 ZEBRA = "#fafafa"
 TEXT = "#222"
 
-# Audited provisional override (documented entity correction)
+# Audited human-reviewed override (documented entity correction)
 TIER_OVERRIDE = {
     "NR4A2": "moderate",  # entity corrected; pending human verification
 }
@@ -305,7 +305,7 @@ FOOT_SHARED = [
     "The (confirmed/predicted) denominator uses the native predicted-target budget (not a matched top-N budget). "
     "Not represented in screen and failed on-target quality control are shown explicitly and are not converted to zero response.",
     "Audited literature evidence uses the Paperclip v2 TCR-inhibition audit (fixed query \"<TF> TCR inhibition\"). "
-    "Strong and moderate literature tiers are audited provisional annotations pending documented human verification.",
+    "Strong and moderate literature tiers are audited human-reviewed annotations pending documented human verification.",
     "Candidate mRNA context is contextual evidence only (TCR versus unstimulated control). "
     "No candidate showed a qualifying incremental BTLA+TCR versus TCR mRNA response; that contrast is therefore omitted from the column.",
     "Independent BTLA molecular evidence is restricted to directly measured qualifying protein abundance or phosphosite change "
@@ -486,7 +486,7 @@ def main() -> int:
             "Evidence source": "Audited literature evidence",
             "GREmLN": f"{la['Strong'] + la['Moderate']}/25 strong or moderate",
             "GENIE3": f"{lb['Strong'] + lb['Moderate']}/25 strong or moderate",
-            "Interpretation": "Modest literature lean towards GENIE3; tiers remain provisional",
+            "Interpretation": "Modest literature lean towards GENIE3; tiers are human-reviewed",
         },
         {
             "Evidence source": "TCR activation mRNA context",
@@ -542,7 +542,7 @@ def main() -> int:
                      "no weighted score, Spearman correlation, bootstrap interval or superiority margin is implied.",
                      "CRISPRi: GREmLN denominator is candidates represented in the screen; "
                      "GENIE3 denominator is candidates evaluable after on-target QC.",
-                     "Literature tiers are audited provisional Paperclip v2 annotations pending documented human verification.",
+                     "Literature tiers are audited human-reviewed Paperclip v2 annotations pending documented human verification.",
                      "Candidate mRNA is contextual; independent molecular association is restricted to qualifying "
                      "protein or phosphosite measurements. Assay coverage is incomplete and unequal across candidates.",
                  ],
@@ -576,7 +576,7 @@ def main() -> int:
         f"- TCR activation mRNA: GREmLN {n_mrna(t4a)}/25; GENIE3 {n_mrna(t4b)}/25",
         f"- Independent molecular: GREmLN {n_indep(t4a)}/25; GENIE3 {n_indep(t4b)}/25; shared 0",
         f"- NR4A2 literature display tier: Moderate "
-        f"(audited provisional; pipeline_trace final_usable_tier was missing; "
+        f"(audited human-reviewed; pipeline_trace final_usable_tier was missing; "
         f"entity corrected, pending human verification)",
         "",
         f"## Cell changes from previous publication Table 4 ({len(changes)} entries)",

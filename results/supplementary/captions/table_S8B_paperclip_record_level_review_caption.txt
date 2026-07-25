@@ -1,4 +1,0 @@
-Table S8B. Paperclip record-level review (430 candidate-record rows).
-
-Notes.
-MSC denotes Musculin. Papers referring to mesenchymal stromal or stem cells fail the identity gate. NR4A2 uses the audited final moderate tier. All final candidate-level tiers were human reviewed. Excerpts are truncated for redistribution. Literature tiers are audited and human-reviewed annotations.

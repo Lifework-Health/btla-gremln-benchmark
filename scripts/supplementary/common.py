@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -12,7 +13,9 @@ from typing import Any
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-PARENT = REPO.parent  # gremln-tcells
+# Optional sibling development archive for authorised local regeneration only.
+PARENT = Path(os.environ.get("BTLA_BENCH_PARENT", str(REPO.parent))).expanduser()
+RUNS = Path(os.environ.get("BTLA_BENCH_RUNS", str(PARENT / "runs"))).expanduser()
 SUPP = REPO / "results" / "supplementary"
 FIG = SUPP / "figures"
 TAB = SUPP / "tables"
@@ -25,10 +28,10 @@ PAPERCLIP = REPO / "results" / "paperclip" / "v2_tcr_inhibition"
 AUDIT_V2 = REPO / "results" / "multiomics" / "audit_v2"
 MODEL_REG = REPO / "results" / "model_registry"
 
-GENIE3_EDGES = PARENT / "runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/grn_edges.tsv"
-GENIE3_COMBAT = PARENT / "runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/processed_log1p_cpm.h5ad"
-GENIE3_BASE = PARENT / "runs/genie3_cd4/2026-07-07_cd4_perturb_targeting_persplit_v01/base_log1p_cpm.h5ad"
-GREMLN_RUN = PARENT / "runs/gremln_cd4_masked_raw_prior/2026-07-11_masked_raw_prior_v01"
+GENIE3_EDGES = RUNS / "genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/grn_edges.tsv"
+GENIE3_COMBAT = RUNS / "genie3_cd4/2026-07-07_cd4_perturb_targeting_masked_v01/processed_log1p_cpm.h5ad"
+GENIE3_BASE = RUNS / "genie3_cd4/2026-07-07_cd4_perturb_targeting_persplit_v01/base_log1p_cpm.h5ad"
+GREMLN_RUN = RUNS / "gremln_cd4_masked_raw_prior/2026-07-11_masked_raw_prior_v01"
 GREMLN_EXPR = GREMLN_RUN / "gremln_inputs" / "expr.h5ad"
 GREMLN_GRAPH = GREMLN_RUN / "gremln_inputs" / "graph.tsv"
 GREMLN_EMB = GREMLN_RUN / "gremln_gene_emb.h5ad"

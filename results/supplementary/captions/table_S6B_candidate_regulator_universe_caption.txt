@@ -1,4 +1,0 @@
-Table S6B. Candidate-regulator universe audit.
-
-Notes.
-Flagged non-canonical transcription-associated entries are retained to preserve the predefined comparison universe.

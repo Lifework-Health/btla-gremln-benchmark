@@ -59,8 +59,13 @@ PENDING = "source_unavailable_pending_model"
 
 
 def data_root() -> Path:
-    return Path(os.environ.get("BTLA_BENCH_DATA_ROOT",
-                               "/mnt/R0/Projects/POIAZ/gmorgan/gremln-tcells")).expanduser()
+    raw = os.environ.get("BTLA_BENCH_DATA_ROOT", "").strip()
+    if not raw:
+        raise SystemExit(
+            "BTLA_BENCH_DATA_ROOT is unset. Restricted BTLA inputs are not "
+            "redistributed; set the env var to an authorised local data root."
+        )
+    return Path(raw).expanduser()
 
 
 def repo_root() -> Path:

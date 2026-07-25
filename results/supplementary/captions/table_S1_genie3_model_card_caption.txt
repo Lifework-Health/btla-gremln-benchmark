@@ -1,4 +1,0 @@
-Table S1. GENIE3 model card. GENIE3 generated the directed graph subsequently supplied to GREmLN.
-
-Notes.
-Model construction used Stim8hr targeting cells only. Non-targeting controls were not used. CRISPRi outputs from the same resource provide internal perturbational corroboration only.
