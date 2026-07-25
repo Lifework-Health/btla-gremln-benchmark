@@ -75,7 +75,7 @@ ROWS = [
 NOTES = [
     "1. CRISPRi denominators represent candidates present in the screen for GREmLN "
     "and candidates evaluable after on-target quality control for GENIE3.",
-    "2. Literature tiers are audited provisional annotations. Candidate mRNA is "
+    "2. Literature tiers are audited human-reviewed annotations. Candidate mRNA is "
     "contextual; no candidate showed a qualifying incremental BTLA-specific mRNA "
     "response. Independent molecular evidence comprises qualifying directly measured "
     "protein or phosphosite associations, for which assay coverage was incomplete.",

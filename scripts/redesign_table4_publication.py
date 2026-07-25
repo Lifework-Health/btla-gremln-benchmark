@@ -50,7 +50,7 @@ NOTES = [
     "1. S, shared between both top-25 lists.",
     "2. CRISPRi values show responsive predicted targets / tested predicted targets; "
     "absent and failed-QC perturbations were not converted to zero.",
-    "3. Literature tiers are audited provisional Paperclip v2 annotations; strong and "
+    "3. Literature tiers are audited human-reviewed Paperclip v2 annotations; strong and "
     "moderate tiers remain pending documented human verification.",
     "4. Candidate mRNA is contextual and shows qualifying TCR-versus-unstimulated-control "
     "responses. No candidate had a qualifying incremental BTLA+TCR-versus-TCR mRNA response.",

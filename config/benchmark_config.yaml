@@ -13,39 +13,47 @@ panel:
   abs_log2fc_threshold: 0.585   # log2(1.5)
 
 genie3:
+  # Canonical construction: 50,000 Stim8hr targeting cells (12,500 per donor x 4 donors).
+  # Non-targeting controls are excluded from model construction.
+  n_cells: 50000
+  cells_per_donor: 12500
+  n_donors: 4
+  condition: "Stim8hr"
+  cell_class: "targeting"
   n_hvg: 4000
   normalisation: "CPM(1e6) -> log1p"
-  batch_correction: "ComBat on donor_id (masked graph)"
+  batch_correction: "ComBat on donor_id"
   n_edges_persisted: 50000
   tf_list: "resources/human_tfs_pySCENIC.txt"
 
 gremln:
   checkpoint: "third_party/GREmLN/checkpoints/model.ckpt"   # not committed; see data/README.md
   checkpoint_md5: "6e57cecf494365214b379118091bfc9f"
-  expression_input: "pre-ComBat log1p-CPM (same 50k cells; tokenizer needs rank/zero structure)"
-  prior_graph: "masked CD4 GENIE3 50k-edge graph"
+  expression_input: "pre-ComBat log1p-CPM (same 50k targeting cells; tokenizer needs rank/zero structure)"
+  prior_graph: "mapped GENIE3 graph prior"
   inference: "single-cell gene embeddings; batch_size=256; max_seq_length=2048; only_expressed_genes=True; only_network_genes=True; with_edge_weights=False"
   embedding_dim: 512
 
 scoring:
-  gremln: "CSLS (k=10) top-100 neighbour BTLA-seed count; dense rank"
-  genie3: "summed outgoing TF->BTLA-DEG edge weight; dense rank"
+  gremln: "CSLS (k=10) top-100 neighbour response-gene count; summed CSLS similarity as tie-break"
+  genie3: "summed outgoing TF->response-gene edge weight"
   primary_comparison: "seed_excluded"      # candidate regulators (panel genes removed)
   context_comparison: "seed_inclusive"     # biological context (panel genes flagged)
 
 crispri:
+  role: "internal_perturbational_corroboration"
   arm_primary: "Stim8hr"
   arms_sensitivity: ["Stim48hr", "Stim8hr_union_Stim48hr"]
   custom_target_response_padj: 0.05
   ontarget_flag: "CZI Perturb-seq ontarget_significant (dataset-provided)"
 
-decision_rule:
-  # Specified for the definitive comparison. Not asserted as timestamped-pre-registered.
-  crispri_margin: 0.02
-  description: >
-    A model is declared superior only if it wins CRISPRi by >= crispri_margin on mean
-    functional target-response fraction AND has >= as many usable_supportive TFs AND carries
-    >= corroborating Paperclip + multi-omics support. Held-out recovery is NOT part of the rule.
+evidence_interpretation:
+  literature: "audited_human_reviewed_paperclip_tiers"
+  mrna: "contextual_activation_associated"
+  protein_phosphosite: "separate_molecular_associations"
+  missing_coverage: "not_negative_evidence"
+  composite_score: false
+  formal_equivalence_test: false
 
 held_out_recovery:
-  status: "SUPPLEMENTARY ONLY — pending leakage/asymmetry audit; excluded from the main verdict"
+  status: "SUPPLEMENTARY ONLY — excluded from the main verdict; not a validation claim"

@@ -58,7 +58,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DEFAULT_DATA_ROOT = "/mnt/R0/Projects/POIAZ/gmorgan/gremln-tcells"
+DEFAULT_DATA_ROOT = ""  # set BTLA_BENCH_DATA_ROOT; no absolute path default
 OUT_REL = "results/multiomics/audit_v2"
 
 # Source-native thresholds (recovered from study Methods.docx)
@@ -83,7 +83,13 @@ STATUS = {
 
 
 def data_root() -> Path:
-    return Path(os.environ.get("BTLA_BENCH_DATA_ROOT", DEFAULT_DATA_ROOT)).expanduser()
+    raw = os.environ.get("BTLA_BENCH_DATA_ROOT", DEFAULT_DATA_ROOT).strip()
+    if not raw:
+        raise SystemExit(
+            "BTLA_BENCH_DATA_ROOT is unset. Restricted BTLA multiomics inputs are "
+            "not redistributed; set the env var to an authorised local data root."
+        )
+    return Path(raw).expanduser()
 
 
 def repo_root() -> Path:
