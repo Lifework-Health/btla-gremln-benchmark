@@ -1,18 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this benchmark, please cite it as below."
-title: "btla-gremln-benchmark: Benchmarking GREmLN against GENIE3 for BTLA-response transcription-factor prioritisation using orthogonal CRISPRi validation"
-version: 1.0.0-report-draft
-date-released: "2026-07-12"
+message: "If you use this repository, please cite it as below."
+title: "Do graph aware transcriptomic models add value beyond their regulatory graph priors?"
+version: 1.0.0-public-code
+date-released: "2026-07-25"
+url: "https://github.com/Lifework-Health/btla-gremln-benchmark"
+repository-code: "https://github.com/Lifework-Health/btla-gremln-benchmark"
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-# TODO: complete author list and affiliations before public release.
+  - family-names: Morgan
+    given-names: Gareth
+  - family-names: Tran
+    given-names: Viet
+  - family-names: Zhernovkov
+    given-names: Vadim
 abstract: >
-  A transparency-first benchmark comparing the graph-aware single-cell foundation model
-  GREmLN (supplied with a masked CD4 GENIE3 regulatory prior) against that same masked-raw
-  GENIE3 graph for prioritising the transcription-factor regulators of the BTLA cross-linking
-  response in human CD4+ T cells, using orthogonal CD4 CRISPRi Perturb-seq perturbational
-  validation, literature review, and multi-omics annotation.
+  Public code and reproducibility scaffolding for asking whether the graph-aware
+  transcriptomic foundation model GREmLN adds biological prioritisation value beyond
+  the GENIE3 regulatory graph supplied as its prior in human CD4+ T cells. Models are
+  constructed from the same Stim8hr targeting-cell subset with model-specific
+  preprocessing; GREmLN receives the mapped GENIE3 graph as prior. BTLA-derived
+  manuscript and supplementary artifacts are withheld until written publication
+  clearance is recorded.
 keywords:
   - BTLA
   - T cells
@@ -21,6 +28,7 @@ keywords:
   - GREmLN
   - foundation model
   - CRISPRi Perturb-seq
+  - graph prior
 license: MIT
 references:
   - type: article
