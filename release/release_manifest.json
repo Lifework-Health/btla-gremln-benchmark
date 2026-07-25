@@ -381,5 +381,7 @@
     "results/multiomics/**",
     "results/paperclip/**",
     "report/btla_gremln_benchmark.md (superseded; full text not republished)"
-  ]
+  ],
+  "audited_content_commit_sha": "6471fe0467399b503b1d5a01d3b586d9f45bdd06",
+  "final_pr_head_sha_note": "Equals audited_content_commit_sha unless further commits are added after this update."
 }
