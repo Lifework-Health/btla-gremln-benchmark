@@ -1,0 +1,4 @@
+Table S2. GREmLN model card. GREmLN did not infer an independent graph and received the mapped GENIE3 graph as its prior.
+
+Notes.
+Expression used for inference is pre-ComBat log1p-CPM for the same 50,000 barcodes used to fit GENIE3. The regulatory prior is the ComBat-derived GENIE3 graph after HUGO-to-Ensembl mapping.

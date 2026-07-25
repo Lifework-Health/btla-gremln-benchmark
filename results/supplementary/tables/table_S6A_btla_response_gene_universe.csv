@@ -1,0 +1,250 @@
+gene,full_249_panel_membership,represented_in_GENIE3,represented_in_GREmLN,included_in_common_103,mapping_status,exclusion_reason,BTLA_vs_TCR_direction
+ABAT,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ABTB1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ADAM17,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ADAMTS6,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ADORA2B,True,True,True,True,common,,BTLA_down
+AGO2,True,True,True,True,common,,BTLA_down
+AKAP6,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ALKBH7,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ANKRD28,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ANKS3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ANTXRL,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+APOE,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+APOL3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ARAP2,True,True,True,True,common,,BTLA_down
+ARC,True,True,True,True,common,,BTLA_down
+ARHGAP11B,True,True,True,True,common,,BTLA_down
+ARHGAP31,True,True,True,True,common,,BTLA_down
+ATP13A3,True,True,True,True,common,,BTLA_down
+ATP2B1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ATP6V1B2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ATP9A,True,True,True,True,common,,BTLA_down
+AUTS2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+BACH2,True,True,True,True,common,,BTLA_down
+BBLN,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+BCL2A1,True,True,True,True,common,,BTLA_down
+BIN1,True,True,True,True,common,,BTLA_up
+BIRC3,True,True,True,True,common,,BTLA_down
+BORCS8,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+BTG1,True,True,True,True,common,,BTLA_down
+CAND2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CCDC102A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CCDC9B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CCND2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+CD300A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CD69,True,True,True,True,common,,BTLA_down
+CD83,True,True,True,True,common,,BTLA_down
+CDKN1A,True,True,True,True,common,,BTLA_down
+CEMIP2,True,True,True,True,common,,BTLA_down
+CFAP92,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CFHR1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+CHD9NB,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+CHSY1,True,True,True,True,common,,BTLA_down
+CIITA,True,True,True,True,common,,BTLA_up
+CLSTN3,True,True,True,True,common,,BTLA_down
+CNN3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+COA8,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CPNE7,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+CREB3L3,True,True,True,True,common,,BTLA_up
+CRTAM,True,True,True,True,common,,BTLA_down
+CSRNP1,True,True,True,True,common,,BTLA_down
+CXCR3,True,True,True,True,common,,BTLA_down
+CYP1B1,True,True,True,True,common,,BTLA_down
+CYP4F11,True,True,True,True,common,,BTLA_down
+DEAF1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+DISC1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+DNAJB5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+DRC12,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+DRP2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+DUSP2,True,True,True,True,common,,BTLA_down
+DUSP5,True,True,True,True,common,,BTLA_down
+EMP1,True,True,True,True,common,,BTLA_down
+ENC1,True,True,True,True,common,,BTLA_down
+EOMES,True,True,True,True,common,,BTLA_down
+ERBB3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ERFL,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ERO1B,True,True,True,True,common,,BTLA_down
+FABP3,True,True,True,True,common,,BTLA_up
+FAM161B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+FAM83F,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+FAM89A,True,True,True,True,common,,BTLA_down
+FBLIM1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+FBLN5,True,True,True,True,common,,BTLA_up
+FBXL16,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+FBXO10,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+FBXO16,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+FCGRT,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+FEZ1,True,True,True,True,common,,BTLA_up
+FICD,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+FLT1,True,True,True,True,common,,BTLA_down
+GDPD5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+GJB2,True,True,True,True,common,,BTLA_down
+GNG4,True,True,True,True,common,,BTLA_down
+GNRH1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+GPR35,True,True,True,True,common,,BTLA_up
+GZMB,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+H2AC20,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+HDAC9,True,True,True,True,common,,BTLA_down
+HES6,True,True,True,True,common,,BTLA_up
+HESX1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+HIC1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+HIVEP2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+HR,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+HSPG2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+IER3,True,True,True,True,common,,BTLA_down
+IL1R2,True,True,True,True,common,,BTLA_up
+IL21R,True,True,True,True,common,,BTLA_down
+IL36A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+IL7R,True,True,True,True,common,,BTLA_down
+INPP5A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ISM1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+KCNK1,True,True,True,True,common,,BTLA_down
+KLF10,True,True,True,True,common,,BTLA_down
+KLF11,True,True,True,True,common,,BTLA_up
+KLRG1,True,True,True,True,common,,BTLA_up
+LATS2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+LAX1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+LFNG,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+LOX,True,True,True,True,common,,BTLA_down
+LRRC27,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+LRRC8B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+LTB,True,True,True,True,common,,BTLA_down
+LYL1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MAP2K3,True,True,True,True,common,,BTLA_down
+MB,True,True,True,True,common,,BTLA_down
+MDFI,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MFSD3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MICOS10,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MMRN2,True,True,True,True,common,,BTLA_up
+MN1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+MPZL3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+MRC2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MRPL12,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MSX1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+MXD3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MYLK3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+MYT1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+NAB1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+NATD1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+NCOA2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+NDUFA9,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+NEURL1B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+NFAT5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+NFATC1,True,True,True,True,common,,BTLA_down
+NFATC2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+NFKBID,True,True,True,True,common,,BTLA_down
+NKAIN1,True,True,True,True,common,,BTLA_up
+NR4A1,True,True,True,True,common,,BTLA_down
+NR4A3,True,True,True,True,common,,BTLA_down
+NT5M,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+NTF3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+NUTM2B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+OBSCN,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+OGG1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+OTUD4,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+P2RX5,True,True,True,True,common,,BTLA_up
+PARD6A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+PCDHGA10,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PDGFA,True,True,True,True,common,,BTLA_down
+PELI1,True,True,True,True,common,,BTLA_down
+PFKFB4,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+PGBD5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PHACTR2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PHEX,True,True,True,True,common,,BTLA_down
+PHLDA1,True,True,True,True,common,,BTLA_down
+PHLDB1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PHLPP2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PIDD1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+PIK3AP1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PIMREG,True,True,True,True,common,,BTLA_up
+PKIA,True,True,True,True,common,,BTLA_down
+PLAU,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PNPLA3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+POU2AF1,True,True,True,True,common,,BTLA_down
+POU2F2,True,True,True,True,common,,BTLA_down
+PPP1R16B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PRDM8,True,True,True,True,common,,BTLA_down
+PROX1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+PTPMT1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+PTPRE,True,True,True,True,common,,BTLA_down
+RASGRP2,True,True,True,True,common,,BTLA_up
+RCOR2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+RDH10,True,True,True,True,common,,BTLA_down
+REL,True,True,True,True,common,,BTLA_down
+RGMA,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+RHOB,True,True,True,True,common,,BTLA_down
+RIMS2,True,True,True,True,common,,BTLA_up
+RNASEL,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+RNF19A,True,True,True,True,common,,BTLA_down
+RRAD,True,True,True,True,common,,BTLA_down
+SAC3D1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SAMD12,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SAMSN1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SECISBP2L,True,True,True,True,common,,BTLA_down
+SEMA7A,True,True,True,True,common,,BTLA_down
+SERGEF,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SERPINE1,True,True,True,True,common,,BTLA_down
+SFMBT2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SGK1,True,True,True,True,common,,BTLA_down
+SGK3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SH2B3,True,True,True,True,common,,BTLA_down
+SH2D2A,True,True,True,True,common,,BTLA_down
+SH2D5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SH3D21,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SHC4,True,True,True,True,common,,BTLA_down
+SLC25A10,True,True,True,True,common,,BTLA_up
+SLC25A18,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SLC2A3,True,True,True,True,common,,BTLA_down
+SLC2A4,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SLC7A5,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SMCHD1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SMDT1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SOCS1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SOX8,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SP5,True,True,True,True,common,,BTLA_up
+SPACA9,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+SPSB1,True,True,True,True,common,,BTLA_down
+STARD4,True,True,True,True,common,,BTLA_down
+STX11,True,True,True,True,common,,BTLA_down
+SULT1A2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SUOX,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+SYDE2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+TAFAZZIN,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TBKBP1,True,True,True,True,common,,BTLA_down
+TBX21,True,True,True,True,common,,BTLA_down
+TENT5A,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+TEP1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TESC,True,True,True,True,common,,BTLA_up
+TESMIN,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TGFBR2,True,True,True,True,common,,BTLA_down
+TGFBR3L,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+THADA,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+THAP8,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TMEM223,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TMEM63C,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+TNF,True,True,True,True,common,,BTLA_down
+TNFAIP3,True,True,True,True,common,,BTLA_down
+TOGARAM2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TRADD,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TRAF1,True,True,True,True,common,,BTLA_down
+TRIB1,True,True,True,True,common,,BTLA_down
+TST,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+TUT1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+USP53,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+VCAN,True,True,True,True,common,,BTLA_up
+VEGFB,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+VGF,True,True,True,True,common,,BTLA_down
+VPS37D,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+WNT2B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+XCL2,True,True,True,True,common,,BTLA_down
+YJU2,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ZC3H12B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ZFP36L1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ZFP69B,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ZKSCAN8P1,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ZNF396,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ZNF75A,True,True,True,True,common,,BTLA_up
+ZNF772,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_down
+ZNF878,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up
+ZP3,True,False,False,False,unavailable_both,unavailable in one or both model universes,BTLA_up

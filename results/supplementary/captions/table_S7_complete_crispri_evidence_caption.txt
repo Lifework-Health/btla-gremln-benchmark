@@ -1,0 +1,4 @@
+Table S7. Complete CRISPRi evidence for top-25 candidate-model combinations.
+
+Notes.
+Absent from screen and failed on-target QC are distinct from zero response. Same-direction and opposite-direction counts are descriptive because both ranking methods are unsigned. CRISPRi is internal perturbational corroboration from the same Perturb-seq resource.
